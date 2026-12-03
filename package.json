@@ -19,7 +19,7 @@
     "dev:api": "npm run dev -w @intellireserve/api",
     "dev:web": "npm run dev -w @intellireserve/web",
     "seed": "npm run seed -w @intellireserve/api",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run build:shared && npm run typecheck -w @intellireserve/api && npm run typecheck -w @intellireserve/web",
     "test": "npm run build:shared && npm run test -w @intellireserve/shared && npm run test -w @intellireserve/api && npm run test -w @intellireserve/web",
     "test:e2e": "npm run test:e2e -w @intellireserve/web",

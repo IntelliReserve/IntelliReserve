@@ -9,7 +9,11 @@ import { defineConfig, devices } from '@playwright/test';
  * Browsers: uses the locally installed Google Chrome (`channel: 'chrome'`) so no
  * browser download is needed; set PW_CHANNEL=chromium to use Playwright's build.
  */
-const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:5180';
+const baseURL =
+  process.env.E2E_BASE_URL ??
+  (process.env.E2E_START_STACK
+    ? `http://localhost:${process.env.E2E_PORT ?? 4190}`
+    : 'http://localhost:5180');
 const channel =
   process.env.PW_CHANNEL === 'chromium' ? undefined : (process.env.PW_CHANNEL ?? 'chrome');
 

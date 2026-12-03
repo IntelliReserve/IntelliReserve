@@ -1,0 +1,38 @@
+# Render Blueprint: one free web service that serves the API and the built web app
+# from the same origin (first-party cookies, no cross-site session issues).
+# Database: a MongoDB Atlas free (M0) cluster; set MONGODB_URI in the Render dashboard.
+# See docs/DEPLOYMENT.md before applying. Nothing here enables a paid plan.
+services:
+  - type: web
+    name: intellireserve
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node apps/api/dist/server.js
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: '22.16.0'
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
+      - key: SERVE_WEB
+        value: 'true'
+      # Public demo: every write except sign-in/out is refused.
+      - key: DEMO_READ_ONLY
+        value: 'true'
+      - key: TRUST_PROXY
+        value: '1'
+      - key: LOG_LEVEL
+        value: info
+      - key: SESSION_SECRET
+        generateValue: true
+      # Set to the service URL, e.g. https://intellireserve.onrender.com
+      - key: CORS_ORIGINS
+        sync: false
+      # mongodb+srv://… Atlas connection string for a dedicated demo database
+      - key: MONGODB_URI
+        sync: false

@@ -1,0 +1,41 @@
+name: Reseed public demo
+
+# The public demo runs with DEMO_READ_ONLY=true, so its data never changes through the
+# app. Its dates are relative to the day it was seeded, so it is refreshed weekly.
+# Requires the repository secret DEMO_MONGODB_URI (a dedicated demo database only).
+# Without the secret the job does nothing.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * 0' # Sunday 20:30 UTC = Monday 02:00 IST
+
+permissions:
+  contents: read
+
+jobs:
+  reseed:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    env:
+      MONGODB_URI: ${{ secrets.DEMO_MONGODB_URI }}
+      MONGOMS_DISABLE_POSTINSTALL: '1'
+    steps:
+      - name: Skip when no demo database is configured
+        if: env.MONGODB_URI == ''
+        run: echo "DEMO_MONGODB_URI is not set; nothing to do."
+      - uses: actions/checkout@v4
+        if: env.MONGODB_URI != ''
+      - uses: actions/setup-node@v4
+        if: env.MONGODB_URI != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: env.MONGODB_URI != ''
+        run: npm ci && npm run build:shared
+      - if: env.MONGODB_URI != ''
+        name: Seed synthetic demo data
+        run: npx tsx apps/api/src/seed/run.ts --force
+        env:
+          NODE_ENV: production
+          SESSION_SECRET: unused-by-the-seed-but-required-by-config-validation-xyz

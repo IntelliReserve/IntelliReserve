@@ -1,0 +1,44 @@
+# Local stack with Docker (alternative to `npm run db:start`).
+#   docker compose up -d mongo     # just the database, for `npm run dev:api` / `dev:web`
+#   docker compose up --build      # database + the single-service app on http://localhost:8080
+# With the compose database, use in .env:
+#   MONGODB_URI=mongodb://127.0.0.1:27117/intellireserve?directConnection=true
+services:
+  mongo:
+    image: mongo:7.0
+    command: ['--replSet', 'rs0', '--bind_ip_all', '--port', '27017']
+    ports:
+      - '127.0.0.1:27117:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Initiates the single-node replica set on first start (transactions need one).
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }).ok }",
+        ]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8080:8080'
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/intellireserve?directConnection=true
+      # Local container over plain HTTP: cookies cannot be Secure here.
+      COOKIE_SECURE: 'false'
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (32+ random characters) in your shell or .env}
+      DEMO_READ_ONLY: 'false'
+
+volumes:
+  mongo-data:
