@@ -1,0 +1,147 @@
+{
+  "generatedAt": "2026-12-03T21:37:43.597Z",
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logicalCores": 20,
+    "memoryGb": 16,
+    "os": "Windows_NT 10.0.26300",
+    "node": "v22.16.0",
+    "mongodb": "7.0.24 (mongodb-memory-server, single-node replica set, loopback)",
+    "dataset": {
+      "departments": 8,
+      "buildings": 5,
+      "resources": 29,
+      "users": 9,
+      "bookings": 2316,
+      "slotLocks": 6739,
+      "maintenanceBlocks": 1,
+      "notifications": 400,
+      "auditLogs": 2301
+    }
+  },
+  "bookingContention": {
+    "rounds": 20,
+    "requestsPerRound": 50,
+    "outcomes": {
+      "201": 20,
+      "409": 980
+    },
+    "roundsWithExactlyOneWinner": 20,
+    "bookingsStored": 20,
+    "latencyMs": {
+      "n": 1000,
+      "p50": 247.35,
+      "p95": 394.83,
+      "p99": 487.67,
+      "max": 491.44
+    }
+  },
+  "sequentialBookings": {
+    "requests": 100,
+    "concurrency": 1,
+    "outcomes": {
+      "201": 100
+    },
+    "seconds": 1.52,
+    "requestsPerSecond": 66,
+    "latencyMs": {
+      "n": 100,
+      "p50": 14.72,
+      "p95": 18.66,
+      "p99": 20.4,
+      "max": 35.1
+    }
+  },
+  "disjointBookings": {
+    "requests": 400,
+    "concurrency": 16,
+    "outcomes": {
+      "201": 400
+    },
+    "seconds": 2.69,
+    "requestsPerSecond": 149,
+    "latencyMs": {
+      "n": 400,
+      "p50": 107.42,
+      "p95": 118.77,
+      "p99": 123.91,
+      "max": 128
+    }
+  },
+  "reads": [
+    {
+      "path": "/api/availability?date=2026-12-07",
+      "n": 200,
+      "p50": 10.81,
+      "p95": 14.04,
+      "p99": 17.03,
+      "max": 20.34
+    },
+    {
+      "path": "/api/availability?date=2026-12-07&days=7",
+      "n": 100,
+      "p50": 12.3,
+      "p95": 16.38,
+      "p99": 20.61,
+      "max": 22.03
+    },
+    {
+      "path": "/api/dashboard",
+      "n": 200,
+      "p50": 11,
+      "p95": 14.39,
+      "p99": 16.09,
+      "max": 18.05
+    },
+    {
+      "path": "/api/analytics/overview?from=2026-11-04&to=2026-12-03",
+      "n": 100,
+      "p50": 24.4,
+      "p95": 28.63,
+      "p99": 33.83,
+      "max": 36.3
+    },
+    {
+      "path": "/api/analytics/forecast",
+      "n": 100,
+      "p50": 10.82,
+      "p95": 12.84,
+      "p99": 16.93,
+      "max": 17.1
+    },
+    {
+      "path": "/api/bookings/6b11b528000000000000003b/alternatives",
+      "n": 200,
+      "p50": 14.16,
+      "p95": 17.01,
+      "p99": 18.79,
+      "max": 23.78
+    }
+  ],
+  "ranking": [
+    {
+      "candidates": 30,
+      "n": 2000,
+      "p50": 0.02,
+      "p95": 0.03,
+      "p99": 0.06,
+      "max": 0.95
+    },
+    {
+      "candidates": 300,
+      "n": 1000,
+      "p50": 0.19,
+      "p95": 0.32,
+      "p99": 0.64,
+      "max": 0.76
+    },
+    {
+      "candidates": 3000,
+      "n": 200,
+      "p50": 2.14,
+      "p95": 2.96,
+      "p99": 3.13,
+      "max": 3.68
+    }
+  ]
+}
