@@ -142,6 +142,17 @@ describe('campus setup', () => {
     expect(removeWing.status).toBe(409); // wing B is in use
     const inUse = await c.admin.agent.delete(`/api/catalog/departments/${world.depts.CSE}`).set('X-IntelliReserve-CSRF', '1');
     expect(inUse.status).toBe(409);
+    // A department referenced only by bookings is kept too, so history stays resolvable.
+    const archived = await c.admin.post('/api/catalog/departments', { code: 'ARCH', name: 'Archived Department' });
+    const booked = await c.admin.post(
+      '/api/bookings',
+      bookingBody(world.rooms.HALL!, futureWeekday(), '14:00', '15:00', { departmentId: archived.body.data.id }),
+    );
+    expect(booked.status).toBe(201);
+    const withBookings = await c.admin.agent.delete(`/api/catalog/departments/${archived.body.data.id}`).set('X-IntelliReserve-CSRF', '1');
+    expect(withBookings.status).toBe(409);
+    const unused = await c.admin.agent.delete(`/api/catalog/departments/${dept.body.data.id}`).set('X-IntelliReserve-CSRF', '1');
+    expect(unused.status).toBe(200);
   });
 
   it('manages users with validation', async () => {
