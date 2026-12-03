@@ -59,7 +59,7 @@ choices. They are not a criticism of its authors.
    and committed virtual-environment and bytecode files were observed. *IntelliReserve:* validated
    environment configuration that refuses weak secrets in production, Secure/HttpOnly/SameSite
    cookies, `.env` never committed.
-7. **Limited automated tests.** *IntelliReserve:* 198 Vitest tests (shared, API unit and
+7. **Limited automated tests.** *IntelliReserve:* 199 Vitest tests (shared, API unit and
    integration, web components) plus 7 Playwright user journeys, all run in CI.
 
 ## What IntelliReserve deliberately does differently

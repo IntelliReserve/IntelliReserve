@@ -27,7 +27,7 @@ MongoDB · *Dec 2026* · [GitHub link once published]
 - Hardened security: revocable server-side sessions, CSRF defence (SameSite + custom header +
   origin allow-list), rate-limited sign-in, CSP/HSTS, object-level authorisation, immutable audit
   log, read-only public demo mode.
-- Wrote 198 Vitest tests (unit, Supertest integration on a real MongoDB replica set, React
+- Wrote 199 Vitest tests (unit, Supertest integration on a real MongoDB replica set, React
   Testing Library) and 7 Playwright end-to-end journeys, run in GitHub Actions; added Docker,
   Render and Vercel deployment configuration.
 
@@ -39,7 +39,7 @@ Shorter variant (3 bullets):
 - Prevented double booking with slot-level unique locks inside MongoDB transactions, verified by
   concurrent-request tests on a real replica set (exactly one winner in 20/20 rounds of 50
   simultaneous requests).
-- Shipped 198 automated tests plus 7 Playwright journeys in CI, hardened sessions and CSRF, and
+- Shipped 199 automated tests plus 7 Playwright journeys in CI, hardened sessions and CSRF, and
   added analytics with a baseline-evaluated demand forecast.
 
 ## 30-second pitch
@@ -73,7 +73,7 @@ shown."
    sees alternatives that passed hard constraints (capacity, facilities, accessibility, hours,
    free), ranked by a weighted score: capacity fit 40%, floor 20%, building 10%, fairness 30%. The
    breakdown is shown, and the result is deterministic.
-5. **Quality (20 s).** 198 Vitest tests, including integration tests on a real database, 7
+5. **Quality (20 s).** 199 Vitest tests, including integration tests on a real database, 7
    Playwright journeys covering the whole override-to-reallocation story, CI, a benchmark harness
    with honest caveats, and security work on sessions, CSRF, rate limiting and audit logging.
 
@@ -94,7 +94,7 @@ shown."
 | Security controls | `docs/SECURITY.md`, `middleware/csrf.ts`, `middleware/auth.ts`, `modules/auth/routes.ts`, `app.ts` (helmet) | `auth.test.ts` (18), `rbac.test.ts` (17) |
 | Immutable audit log | `models/audit-log.ts` | `analytics-lifecycle.test.ts` "refuses updates and deletes" |
 | Read-only public demo | `middleware/demo.ts`, `render.yaml` | `auth.test.ts` "allows sign-in and reads but blocks every write" |
-| 198 Vitest tests + 7 Playwright journeys | `docs/TESTING.md` | `npm test`; `cd apps/web && E2E_START_STACK=1 npx playwright test --project=flows` |
+| 199 Vitest tests + 7 Playwright journeys | `docs/TESTING.md` | `npm test`; `cd apps/web && E2E_START_STACK=1 npx playwright test --project=flows` |
 | CI | `.github/workflows/ci.yml` | runs after the repository is pushed (not yet run) |
 | Docker / Render / Vercel config | `Dockerfile`, `docker-compose.yml`, `render.yaml`, `apps/web/vercel.json` | Docker files not built locally (no Docker installed); the production Node build was smoke-tested |
 | Benchmarks with caveats | `docs/BENCHMARKS.md`, `docs/benchmarks/latest.json` | `npm run bench` |

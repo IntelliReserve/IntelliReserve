@@ -196,7 +196,7 @@ npm workspaces keep it simple.
 A pyramid with the expensive part where the risk is: pure logic (ranking, forecast, rules, state
 machine) as unit tests; HTTP-level integration tests against a real replica set for auth, RBAC,
 bookings, concurrency, overrides and analytics; RTL tests for client logic; and 7 Playwright
-journeys, including the full override → displacement → reallocation story. 198 Vitest tests and
+journeys, including the full override → displacement → reallocation story. 199 Vitest tests and
 7 E2E journeys pass; CI runs all of them.
 
 **32. How would you scale this?**

@@ -4,12 +4,12 @@
 |---|---|---|---|
 | Shared domain | Vitest | `packages/shared/src/*.test.ts` | 34 |
 | API unit (pure logic) | Vitest | `apps/api/src/**/*.test.ts` | 42 |
-| API integration (HTTP + real MongoDB replica set) | Vitest + Supertest + mongodb-memory-server | `apps/api/test/*.test.ts` | 104 |
+| API integration (HTTP + real MongoDB replica set) | Vitest + Supertest + mongodb-memory-server | `apps/api/test/*.test.ts` | 105 |
 | Web components and client logic | Vitest + React Testing Library + jsdom | `apps/web/src/**/*.test.{ts,tsx}` | 18 |
 | End-to-end user journeys | Playwright (Chrome) | `apps/web/e2e/flows.spec.ts` | 7 |
 | Screenshot capture (desktop + mobile) | Playwright | `apps/web/e2e/screenshots.spec.ts` | 4 |
 
-**198 Vitest tests and 7 Playwright journeys, all passing** on 2026-12-04 (Windows 11,
+**199 Vitest tests and 7 Playwright journeys, all passing** on 2026-12-04 (Windows 11,
 Node 22.16.0). The same commands run in GitHub Actions on Ubuntu 22.04 (`.github/workflows/ci.yml`);
 the CI run itself has not happened yet because the repository has not been pushed.
 
@@ -59,7 +59,7 @@ mocked at the database layer.
 | `override-reallocation.test.ts` | 15 | override preview, authorisation rules, displacement, never silently cancelling, ranking through the API, accepting alternatives |
 | `analytics-lifecycle.test.ts` | 10 | exact metric values on a hand-built fixture, null ratios, range limits, CSV export and formula injection, forecast back-test, lifecycle sweep, audit read-only and immutability, notification read state |
 | `resources-maintenance.test.ts` | 9 | resource CRUD and filters (type, capacity, facilities, accessibility, free window), soft deactivation, maintenance conflicts and opt-in displacement, departments/buildings/users integrity rules |
-| `seed.test.ts` | 4 | determinism, occupancy invariants (every holding booking has exactly its locks), guided scenario, demo logins |
+| `seed.test.ts` | 5 | determinism, no timestamps after the seed clock, occupancy invariants (every holding booking has exactly its locks), guided scenario, demo logins |
 
 How a concurrency test creates real parallelism: it fires N independent Supertest requests with
 `Promise.all`. Each uses its own HTTP connection and the server handles them concurrently on the
