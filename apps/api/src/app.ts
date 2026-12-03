@@ -119,6 +119,7 @@ export function createApp(env: Env): Express {
         // Reuse Mongoose's connection pool. connect-mongo is typed against a different
         // patch release of the MongoDB driver; the client API it uses is identical.
         client: mongoose.connection.getClient() as unknown as MongoStoreClient,
+        dbName: mongoose.connection.name,
         collectionName: SESSION_COLLECTION,
         stringify: false,
         ttl: env.SESSION_TTL_HOURS * 3600,

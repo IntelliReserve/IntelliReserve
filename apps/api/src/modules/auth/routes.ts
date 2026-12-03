@@ -1,6 +1,6 @@
 import { changePasswordSchema, loginSchema } from '@intellireserve/shared';
 import { Router, type Request } from 'express';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { AppError } from '../../lib/errors.js';
 import { ok, parse } from '../../lib/http.js';
 import { currentUser, requireAuth } from '../../middleware/auth.js';
@@ -27,7 +27,7 @@ export function createAuthRouter(options: { loginLimit: number; demoReadOnly: bo
     legacyHeaders: false,
     keyGenerator: (req) => {
       const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-      return `${req.ip}|${email}`;
+      return `${ipKeyGenerator(req.ip ?? '')}|${email}`;
     },
     handler: () => {
       throw new AppError('RATE_LIMITED', 'Too many sign-in attempts. Try again in 15 minutes.');

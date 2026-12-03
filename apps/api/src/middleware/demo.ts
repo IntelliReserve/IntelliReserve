@@ -11,7 +11,7 @@ const ALLOWED_WRITES = ['/api/auth/login', '/api/auth/logout'];
 export function demoReadOnly(enabled: boolean) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!enabled || ['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
-    if (ALLOWED_WRITES.includes(req.path)) return next();
+    if (ALLOWED_WRITES.includes(`${req.baseUrl}${req.path}`)) return next();
     throw new AppError(
       'DEMO_READ_ONLY',
       'This is a read-only public demo. Run IntelliReserve locally to try changes.',

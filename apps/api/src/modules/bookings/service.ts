@@ -110,10 +110,13 @@ export async function createBooking(
     );
   }
 
-  if (idempotencyKey) {
-    const existing = await Booking.findOne({ requestedBy: user._id, idempotencyKey }).lean();
-    if (existing) return { booking: (await loadBookingDto(existing._id))!, replayed: true };
-  }
+  const findReplay = async () => {
+    if (!idempotencyKey) return null;
+    const existing = await Booking.findOne({ requestedBy: user._id, idempotencyKey }).select('_id').lean();
+    return existing ? { booking: (await loadBookingDto(existing._id))!, replayed: true } : null;
+  };
+  const early = await findReplay();
+  if (early) return early;
 
   const resource = await Resource.findById(input.resourceId).lean();
   if (!resource) throw notFound('Resource');
@@ -229,10 +232,12 @@ export async function createBooking(
     });
     return { booking: (await loadBookingDto(bookingId))!, replayed: false };
   } catch (err) {
-    // Two concurrent requests with the same idempotency key: the loser returns the winner's booking.
-    if (idempotencyKey && isDuplicateKeyError(err) && err.keyPattern?.idempotencyKey) {
-      const existing = await Booking.findOne({ requestedBy: user._id, idempotencyKey }).lean();
-      if (existing) return { booking: (await loadBookingDto(existing._id))!, replayed: true };
+    // Concurrent retries with the same idempotency key: whichever request loses the race
+    // (duplicate key on the booking, or a slot conflict with its own sibling's locks)
+    // returns the winner's booking instead of an error.
+    if (idempotencyKey && (isDuplicateKeyError(err) || err instanceof AppError)) {
+      const replay = await findReplay();
+      if (replay) return replay;
     }
     throw err;
   }
