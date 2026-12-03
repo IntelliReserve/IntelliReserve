@@ -13,3 +13,7 @@ apps/web/test-results/
 apps/web/playwright-report/
 apps/web/blob-report/
 *.tsbuildinfo
+
+# Playwright output
+apps/web/e2e/.results/
+apps/web/e2e/.report/

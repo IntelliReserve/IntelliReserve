@@ -25,6 +25,8 @@ export function createAuthRouter(options: { loginLimit: number; demoReadOnly: bo
     limit: options.loginLimit,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
+    // Only failed attempts count, so legitimate sign-ins from a shared lab IP are never locked out.
+    skipSuccessfulRequests: true,
     keyGenerator: (req) => {
       const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
       return `${ipKeyGenerator(req.ip ?? '')}|${email}`;

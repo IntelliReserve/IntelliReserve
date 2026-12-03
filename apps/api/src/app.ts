@@ -54,8 +54,11 @@ export function createApp(env: Env): Express {
           objectSrc: ["'none'"],
           baseUri: ["'self'"],
           formAction: ["'self'"],
+          // Only force HTTPS where the deployment actually terminates TLS.
+          upgradeInsecureRequests: env.cookieSecure ? [] : null,
         },
       },
+      strictTransportSecurity: env.cookieSecure ? { maxAge: 15_552_000, includeSubDomains: true } : false,
       crossOriginEmbedderPolicy: false,
     }),
   );

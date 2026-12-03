@@ -23,9 +23,13 @@ dashboardRouter.get('/', async (req, res) => {
       Booking.countDocuments({ status: 'DISPLACED' }),
       Booking.countDocuments({ status: { $in: ['APPROVED', 'COMPLETED'] }, start: { $gte: today.start, $lt: today.end } }),
       Resource.countDocuments({ status: 'ACTIVE' }),
-      MaintenanceBlock.countDocuments({ status: 'ACTIVE', start: { $lte: now }, end: { $gt: now } }),
+      // Rooms out of service now: flagged MAINTENANCE, or covered by an active maintenance block.
+      Promise.all([
+        Resource.distinct('_id', { status: 'MAINTENANCE' }),
+        MaintenanceBlock.distinct('resource', { status: 'ACTIVE', start: { $lte: now }, end: { $gt: now } }),
+      ]).then(([flagged, blocked]) => new Set([...flagged, ...blocked].map(String)).size),
       Booking.find({ status: 'PENDING' }).sort({ isOverrideRequest: -1, start: 1 }).limit(6).populate(BOOKING_POPULATE).lean(),
-      Booking.find({ status: 'APPROVED', end: { $gt: now }, start: { $lt: today.end } }).sort({ start: 1 }).limit(8).populate(BOOKING_POPULATE).lean(),
+      Booking.find({ status: 'APPROVED', end: { $gt: now }, start: { $lt: new Date(today.end.getTime() + 6 * 86_400_000) } }).sort({ start: 1 }).limit(8).populate(BOOKING_POPULATE).lean(),
     ]);
     summary = {
       role: user.role,

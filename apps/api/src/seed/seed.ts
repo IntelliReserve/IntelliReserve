@@ -60,6 +60,11 @@ export interface SeedOptions {
   volume?: number;
   /** Extra generated resources, used by benchmarks to test larger catalogues. */
   extraResources?: number;
+  /**
+   * The clock used to split history from upcoming bookings. Output is deterministic for a
+   * given reference date and clock; tests pin it, the CLI uses the current time.
+   */
+  now?: Date;
 }
 
 export interface SeedSummary {
@@ -72,7 +77,7 @@ export interface SeedSummary {
 
 const WEEKEND: number[] = [0, 6];
 /** Typical number of requests per weekday (Sun..Sat) across the whole campus. */
-const BASE_DEMAND = [1, 13, 15, 14, 12, 9, 4];
+const BASE_DEMAND = [2, 32, 36, 34, 30, 22, 8];
 
 export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSummary> {
   const rng = createRng(20261204);
@@ -86,8 +91,11 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
   const REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const reference = () => `IR-${Array.from({ length: 8 }, () => rng.pick(REF_ALPHABET.split(''))).join('')}`;
 
+  // Empty every collection instead of dropping the database: indexes survive (including
+  // the session store's TTL index when the API is running) and existing sessions are
+  // removed, because the seeded accounts replace whoever was signed in.
   const db = mongoose.connection.db!;
-  await db.dropDatabase();
+  for (const collection of await db.collections()) await collection.deleteMany({});
   await syncAllIndexes();
 
   /* ------------------------------ Campus ------------------------------ */
@@ -301,7 +309,10 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
       if (!slot || !isFree(resource._id, slot.start, slot.end)) continue;
       const facilities = rng.pick(profile.facilities).filter((f) => resource.facilities.includes(f));
       const attendees = Math.max(5, Math.round(resource.capacity * (0.45 + rng.next() * 0.5)));
-      const createdAt = new Date(slot.start.getTime() - minutes(rng.int(1, 12) * 24 * 60 + rng.int(0, 600)));
+      // Requests are made 1–21 days ahead. Future events whose request date has not
+      // arrived yet are simply not generated, so demand thins out naturally further ahead.
+      const createdAt = new Date(slot.start.getTime() - minutes(rng.int(1, 21) * 24 * 60 + rng.int(0, 600)));
+      if (createdAt.getTime() >= now.getTime()) return;
       const decider = rng.pick(admins);
       const title = rng.pick(profile.titles);
       const r = rng.next();
@@ -311,8 +322,13 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
         else if (r < 0.19 && (type === 'SEMINAR_HALL' || type === 'CLASSROOM')) generateDisplacement(resource, user, title, slot, attendees, facilities, createdAt, decider, date);
         else addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt, path: ['APPROVED', 'COMPLETED'], decider });
       } else {
-        const created = new Date(Math.min(createdAt.getTime(), now.getTime() - minutes(rng.int(30, 4 * 24 * 60))));
-        if (r < 0.28 + Math.min(0.3, daysAhead * 0.02)) addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: [] });
+        const created = createdAt;
+        if (slot.end.getTime() <= now.getTime()) {
+          // Earlier today: already happened.
+          addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: ['APPROVED', 'COMPLETED'], decider });
+        } else if (slot.start.getTime() <= now.getTime()) {
+          addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: ['APPROVED'], decider });
+        } else if (r < 0.28 + Math.min(0.3, daysAhead * 0.02)) addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: [] });
         else if (r < 0.32) addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: ['CANCELLED'], reason: '' });
         else addBooking({ resource, user, title, start: slot.start, end: slot.end, attendees, facilities, createdAt: created, path: ['APPROVED'], decider });
       }
@@ -374,7 +390,7 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
     }
   }
 
-  const now = new Date();
+  const now = options.now ?? new Date();
 
   /* ----------------------- Guided demo scenario ----------------------- */
   // First weekday at least two days ahead, so the scenario stays in the future for a while.
@@ -444,10 +460,11 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
     const n = Math.max(0, Math.round(base * volume * (0.8 + rng.next() * 0.4)));
     for (let k = 0; k < n; k++) generateOne(date, 'past');
   }
-  for (let i = 1; i <= futureDays; i++) {
+  // Today and the future use the same demand; generateOne() skips requests not yet made.
+  for (let i = 0; i <= futureDays; i++) {
     const date = addDays(referenceDate, i);
     const base = BASE_DEMAND[dayOfWeek(date)]!;
-    const n = Math.max(0, Math.round(base * volume * Math.max(0.2, 0.75 - i * 0.025) * (0.8 + rng.next() * 0.4)));
+    const n = Math.max(0, Math.round(base * volume * (0.8 + rng.next() * 0.4)));
     for (let k = 0; k < n; k++) generateOne(date, 'future', i);
   }
 

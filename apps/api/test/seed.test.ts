@@ -9,17 +9,18 @@ import { CSRF, startTestApp, stopTestApp } from './helpers.js';
 
 let app: Express;
 let summary: SeedSummary;
+const SEED_NOW = new Date('2026-03-02T05:30:00Z'); // 11:00 IST on the reference date
 
 beforeAll(async () => {
   ({ app } = await startTestApp());
-  summary = await seedDatabase({ referenceDate: '2026-03-02' });
+  summary = await seedDatabase({ referenceDate: '2026-03-02', now: SEED_NOW });
 });
 afterAll(stopTestApp);
 
 describe('seed script', () => {
   it('is deterministic for a given reference date', async () => {
     const first = await Booking.find().sort({ _id: 1 }).select('reference resource start status').lean();
-    const again = await seedDatabase({ referenceDate: '2026-03-02' });
+    const again = await seedDatabase({ referenceDate: '2026-03-02', now: SEED_NOW });
     const second = await Booking.find().sort({ _id: 1 }).select('reference resource start status').lean();
     expect(again.counts).toEqual(summary.counts);
     expect(JSON.stringify(second)).toBe(JSON.stringify(first));

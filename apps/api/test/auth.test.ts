@@ -160,6 +160,15 @@ describe('login rate limiting', () => {
     expect(statuses.slice(0, 3)).toEqual([401, 401, 401]);
     expect(statuses.slice(3)).toEqual([429, 429]);
   });
+
+  it('does not count successful sign-ins', async () => {
+    const { app: limited } = await startTestApp({ LOGIN_RATE_LIMIT: '2' });
+    await buildWorld();
+    for (let i = 0; i < 4; i++) {
+      const res = await request(limited).post('/api/auth/login').set(CSRF).send({ email: 'ece@test.dev', password: PASSWORD });
+      expect(res.status).toBe(200);
+    }
+  });
 });
 
 describe('read-only demo mode', () => {
