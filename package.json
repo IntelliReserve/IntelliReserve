@@ -1,0 +1,34 @@
+{
+  "name": "intellireserve",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IntelliReserve — Intelligent Campus Resource Reservation System",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @intellireserve/shared",
+    "build": "npm run build:shared && npm run build -w @intellireserve/api && npm run build -w @intellireserve/web",
+    "db:start": "node scripts/dev-db.mjs",
+    "dev:api": "npm run dev -w @intellireserve/api",
+    "dev:web": "npm run dev -w @intellireserve/web",
+    "seed": "npm run seed -w @intellireserve/api",
+    "lint": "eslint .",
+    "typecheck": "npm run build:shared && npm run typecheck -w @intellireserve/api && npm run typecheck -w @intellireserve/web",
+    "test": "npm run build:shared && npm run test -w @intellireserve/shared && npm run test -w @intellireserve/api && npm run test -w @intellireserve/web",
+    "test:e2e": "npm run test:e2e -w @intellireserve/web",
+    "bench": "npm run bench -w @intellireserve/api",
+    "format": "prettier --write ."
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.24"
+    }
+  }
+}
