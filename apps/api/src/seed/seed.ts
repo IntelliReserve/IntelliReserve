@@ -214,7 +214,13 @@ export async function seedDatabase(options: SeedOptions = {}): Promise<SeedSumma
     let at = spec.createdAt;
     let prev: BookingStatus = 'PENDING';
     for (const to of spec.path) {
-      at = to === 'COMPLETED' ? spec.end : new Date(Math.min(at.getTime() + minutes(rng.int(60, 1800)), spec.start.getTime() - minutes(30)));
+      // Decisions happen 1–30 h after the previous step, but never after the event starts
+      // (minus 30 min) or after the seed clock, and never before the previous step.
+      const latest = Math.min(spec.start.getTime() - minutes(30), now.getTime());
+      at =
+        to === 'COMPLETED'
+          ? spec.end
+          : new Date(Math.max(at.getTime(), Math.min(at.getTime() + minutes(rng.int(60, 1800)), latest)));
       const by = to === 'COMPLETED' ? null : to === 'CANCELLED' && !spec.reason ? spec.user._id : spec.decider?._id ?? null;
       history.push({ at, from: prev, to, by, reason: to === 'COMPLETED' ? 'Event finished' : to === 'APPROVED' ? 'Approved' : spec.reason ?? '' });
       prev = to;

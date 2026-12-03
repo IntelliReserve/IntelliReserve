@@ -2,7 +2,7 @@ import { enumerateSlots, intervalsOverlap } from '@intellireserve/shared';
 import type { Express } from 'express';
 import mongoose from 'mongoose';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { Booking, SlotLock } from '../src/models/index.js';
+import { AuditLog, Booking, Notification, SlotLock } from '../src/models/index.js';
 import { seedDatabase, type SeedSummary } from '../src/seed/seed.js';
 import request from 'supertest';
 import { CSRF, startTestApp, stopTestApp } from './helpers.js';
@@ -24,6 +24,14 @@ describe('seed script', () => {
     const second = await Booking.find().sort({ _id: 1 }).select('reference resource start status').lean();
     expect(again.counts).toEqual(summary.counts);
     expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+  });
+
+  it('never records anything after the seed clock', async () => {
+    expect(await Booking.countDocuments({ 'history.at': { $gt: SEED_NOW } })).toBe(0);
+    expect(await Booking.countDocuments({ createdAt: { $gt: SEED_NOW } })).toBe(0);
+    expect(await Booking.countDocuments({ decidedAt: { $gt: SEED_NOW } })).toBe(0);
+    expect(await AuditLog.countDocuments({ createdAt: { $gt: SEED_NOW } })).toBe(0);
+    expect(await Notification.countDocuments({ createdAt: { $gt: SEED_NOW } })).toBe(0);
   });
 
   it('satisfies the same occupancy invariants as the API', async () => {
