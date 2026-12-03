@@ -4,7 +4,7 @@ import { CalendarCheck2, GitCompareArrows, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { z } from 'zod';
+import { type z } from 'zod';
 import { useAuth } from '@/auth/AuthProvider';
 import { FormField } from '@/components/FormField';
 import { Logo } from '@/components/layout/Sidebar';

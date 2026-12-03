@@ -14,7 +14,8 @@ import {
 import { ErrorState } from '@/components/ErrorState';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ANIMATE, AXIS, GRID_STROKE, Legend, TOOLTIP_STYLE } from '@/features/analytics/ChartPanel';
+import { Legend } from '@/features/analytics/ChartPanel';
+import { ANIMATE, AXIS, GRID_STROKE, TOOLTIP_STYLE } from '@/features/analytics/chart-theme';
 import { api } from '@/lib/api';
 import { fmtDate, fmtPct } from '@/lib/format';
 import { Panel } from './Panel';

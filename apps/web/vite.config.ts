@@ -27,10 +27,10 @@ export default defineConfig({
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return undefined;
           if (/recharts|d3-|victory/.test(id)) return 'charts';
-          if (/react-router|react-dom|[\/]react[\/]|scheduler/.test(id)) return 'react';
+          if (/react-router|react-dom|\/react\/|scheduler/.test(id)) return 'react';
           if (/radix-ui|@radix-ui|@floating-ui/.test(id)) return 'ui';
           if (/@tanstack/.test(id)) return 'query';
-          if (/[\/]zod[\/]/.test(id)) return 'zod';
+          if (/\/zod\//.test(id)) return 'zod';
           return undefined;
         },
       },

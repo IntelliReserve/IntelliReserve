@@ -45,13 +45,15 @@ export function BookingDetailPage() {
   });
   const { approve, reject, cancel } = useBookingActions();
   const [dialog, setDialog] = useState<'reject' | 'cancel' | null>(null);
+  // Captured once per visit; the actions re-check the time on the server anyway.
+  const [now] = useState(() => Date.now());
 
   if (q.isLoading) return <FullPageSpinner />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const b = q.data!;
   const isAdmin = user.role === 'ADMIN';
   const isOwner = b.requestedBy.id === user.id;
-  const upcoming = new Date(b.start).getTime() > Date.now();
+  const upcoming = new Date(b.start).getTime() > now;
   const canApprove = isAdmin && b.status === 'PENDING' && !b.isOverrideRequest && upcoming;
   const canCancel = (isAdmin || isOwner) && canTransition(b.status, 'CANCELLED') && upcoming;
 

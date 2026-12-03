@@ -7,11 +7,17 @@ import { FullPageSpinner } from '@/components/FullPageSpinner';
 import { useAuth } from './AuthProvider';
 
 export function RequireAuth({ children }: { children: ReactNode }) {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, signedOut } = useAuth();
   const location = useLocation();
   if (isLoading) return <FullPageSpinner />;
   if (!user)
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={signedOut ? null : { from: location.pathname + location.search }}
+      />
+    );
   return <>{children}</>;
 }
 

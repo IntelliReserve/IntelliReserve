@@ -28,15 +28,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip as UiTooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { ChartPanel, Legend } from '@/features/analytics/ChartPanel';
 import {
   ANIMATE,
   AXIS,
-  ChartPanel,
   CURSOR,
   GRID_STROKE,
-  Legend,
   TOOLTIP_STYLE,
-} from '@/features/analytics/ChartPanel';
+} from '@/features/analytics/chart-theme';
 import { api, errorMessage } from '@/lib/api';
 import { DAY_SHORT, fmtDate, fmtNumber, fmtPct } from '@/lib/format';
 import { cn } from '@/lib/utils';

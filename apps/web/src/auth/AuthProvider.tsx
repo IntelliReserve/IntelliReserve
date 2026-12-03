@@ -1,12 +1,14 @@
 import type { Role, SessionDto, UserDto } from '@intellireserve/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { api, ApiError } from '@/lib/api';
 
 interface AuthState {
   user: UserDto | null;
   demoReadOnly: boolean;
   isLoading: boolean;
+  /** True after the user signed out on purpose (so we do not offer to return to the last page). */
+  signedOut: boolean;
   login: (email: string, password: string) => Promise<UserDto>;
   logout: () => Promise<void>;
   hasRole: (...roles: Role[]) => boolean;
@@ -26,11 +28,13 @@ async function fetchSession(): Promise<SessionDto | null> {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
+  const [signedOut, setSignedOut] = useState(false);
   const session = useQuery({ queryKey: SESSION_KEY, queryFn: fetchSession, staleTime: 5 * 60_000 });
 
   const login = useCallback(
     async (email: string, password: string) => {
       const result = await api.send<SessionDto>('POST', '/api/auth/login', { email, password });
+      setSignedOut(false);
       // Update the session in place (clearing the cache would detach this provider's
       // observer), then drop everything cached for the previous user.
       qc.setQueryData(SESSION_KEY, result);
@@ -44,6 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await api.send('POST', '/api/auth/logout');
     } finally {
+      setSignedOut(true);
       qc.setQueryData(SESSION_KEY, null);
       qc.removeQueries({ predicate: (q) => q.queryKey[0] !== SESSION_KEY[0] });
     }
@@ -55,11 +60,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       demoReadOnly: session.data?.demoReadOnly ?? false,
       isLoading: session.isLoading,
+      signedOut,
       login,
       logout,
       hasRole: (...roles) => (user ? roles.includes(user.role) : false),
     };
-  }, [session.data, session.isLoading, login, logout]);
+  }, [session.data, session.isLoading, signedOut, login, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

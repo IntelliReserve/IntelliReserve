@@ -1,6 +1,6 @@
 import type { PageMeta } from '@intellireserve/shared';
 import type { Response } from 'express';
-import { ZodError, type ZodType, type z } from 'zod';
+import { type ZodError, type ZodType, type z } from 'zod';
 import { AppError } from './errors.js';
 
 /** Parse untrusted input with a Zod schema, throwing a 400 AppError on failure. */

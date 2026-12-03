@@ -459,9 +459,11 @@ export function NewBookingPage() {
         </form>
 
         <aside className="space-y-4 xl:sticky xl:top-20 xl:self-start">
-          <section className="rounded-lg border bg-card">
+          <section className="rounded-lg border bg-card" aria-labelledby="free-rooms-title">
             <div className="border-b px-4 py-3">
-              <h2 className="text-sm font-semibold">Free for this time</h2>
+              <h2 id="free-rooms-title" className="text-sm font-semibold">
+                Free for this time
+              </h2>
               <p className="text-xs text-muted-foreground">
                 Rooms that fit your attendees, facilities and access needs.
               </p>
