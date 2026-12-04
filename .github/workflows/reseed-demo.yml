@@ -35,7 +35,15 @@ jobs:
         run: npm ci && npm run build:shared
       - if: env.MONGODB_URI != ''
         name: Seed synthetic demo data
-        run: npx tsx apps/api/src/seed/run.ts --force
+        # Tolerate common paste mistakes in the secret (surrounding whitespace or quotes, a
+        # "MONGODB_URI=" prefix) and explain anything else without printing the value.
+        run: |
+          uri="$(printf '%s' "$MONGODB_URI" | tr -d '\r\n' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//; s/^MONGODB_URI=//; s/^["'"'"']//; s/["'"'"']$//')"
+          case "$uri" in
+            mongodb://*|mongodb+srv://*) ;;
+            *) echo "::error::DEMO_MONGODB_URI must be the bare connection string starting with mongodb+srv:// (it is ${#uri} characters long and does not)."; exit 1 ;;
+          esac
+          MONGODB_URI="$uri" npx tsx apps/api/src/seed/run.ts --force
         env:
           NODE_ENV: production
           SESSION_SECRET: unused-by-the-seed-but-required-by-config-validation-xyz
