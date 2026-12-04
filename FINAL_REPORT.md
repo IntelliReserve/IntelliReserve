@@ -1,7 +1,7 @@
 # IntelliReserve: final report
 
-Built from scratch on 2026-12-04; commits on `main` were authored locally with the configured git identity, not backdated. Nothing has been
-pushed or deployed.
+Built from scratch on 2026-12-04; commits on `main` were authored locally with the configured git identity, not backdated. Pushed to
+https://github.com/IntelliReserve/IntelliReserve (public) on 2026-12-04; not deployed yet.
 
 ## Completed features
 
@@ -55,8 +55,9 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 
 ## Known limitations
 
-- **Not deployed and CI not yet run.** Configuration is ready; the repository has not been pushed
-  (awaiting your approval of the destination).
+- **Not deployed yet.** Configuration is ready (see remaining steps). CI passed on the first
+  push (GitHub Actions run 47275451312: 34 + 147 + 18 Vitest tests, 7/7 Playwright journeys on
+  Ubuntu 22.04).
 - **Docker files are untested**: Docker is not installed on this machine. The equivalent Node
   production build was tested.
 - `apps/web/vercel.json` contains a placeholder (`REPLACE-WITH-YOUR-RENDER-SERVICE`) that must be
@@ -76,8 +77,7 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 ## Remaining manual steps (for you)
 
 1. ~~Choose a licence~~ **Done:** MIT (`LICENSE`).
-2. **Approve the GitHub destination**, create the repository, and push `main`. CI then runs
-   automatically. Check that the run passes.
+2. ~~Push to GitHub~~ **Done:** public repository `IntelliReserve/IntelliReserve`; CI passing.
 3. **Deploy (free tiers only)** following `docs/DEPLOYMENT.md`: Atlas M0 cluster and demo
    database user → seed it from your machine → Render Blueprint from `render.yaml` (set
    `MONGODB_URI` and `CORS_ORIGINS`) → confirm `/api/health`. Do not enable billing.

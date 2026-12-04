@@ -10,8 +10,8 @@
 | Screenshot capture (desktop + mobile) | Playwright | `apps/web/e2e/screenshots.spec.ts` | 4 |
 
 **199 Vitest tests and 7 Playwright journeys, all passing** on 2026-12-04 (Windows 11,
-Node 22.16.0). The same commands run in GitHub Actions on Ubuntu 22.04 (`.github/workflows/ci.yml`);
-the CI run itself has not happened yet because the repository has not been pushed.
+Node 22.16.0), and in GitHub Actions on Ubuntu 22.04 (`.github/workflows/ci.yml`), where the
+first run on 2026-12-04 passed every job.
 
 ## Commands
 

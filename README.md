@@ -1,5 +1,7 @@
 # IntelliReserve
 
+[![CI](https://github.com/IntelliReserve/IntelliReserve/actions/workflows/ci.yml/badge.svg)](https://github.com/IntelliReserve/IntelliReserve/actions/workflows/ci.yml)
+
 **Intelligent Campus Resource Reservation System**: book seminar halls, classrooms and labs
 without double bookings, let high-priority events take precedence only through an audited
 override, and give displaced organisers a ranked, explainable list of alternative rooms.

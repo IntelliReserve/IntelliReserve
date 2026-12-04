@@ -10,7 +10,7 @@ university, presented anywhere, or built before December 2026.
 ## Resume entry
 
 **IntelliReserve: Campus Resource Reservation System** · TypeScript, React, Node.js/Express,
-MongoDB · *Dec 2026* · [GitHub link once published]
+MongoDB · *Dec 2026* · https://github.com/IntelliReserve/IntelliReserve
 
 - Built a full-stack room-reservation platform (React 19 + Express 5 + MongoDB, strict TypeScript
   monorepo with shared Zod schemas) with role-based workflows for admins, coordinators and
@@ -95,7 +95,7 @@ shown."
 | Immutable audit log | `models/audit-log.ts` | `analytics-lifecycle.test.ts` "refuses updates and deletes" |
 | Read-only public demo | `middleware/demo.ts`, `render.yaml` | `auth.test.ts` "allows sign-in and reads but blocks every write" |
 | 199 Vitest tests + 7 Playwright journeys | `docs/TESTING.md` | `npm test`; `cd apps/web && E2E_START_STACK=1 npx playwright test --project=flows` |
-| CI | `.github/workflows/ci.yml` | runs after the repository is pushed (not yet run) |
+| CI | `.github/workflows/ci.yml` | GitHub Actions tab of the repository (passing since the first push) |
 | Docker / Render / Vercel config | `Dockerfile`, `docker-compose.yml`, `render.yaml`, `apps/web/vercel.json` | Docker files not built locally (no Docker installed); the production Node build was smoke-tested |
 | Benchmarks with caveats | `docs/BENCHMARKS.md`, `docs/benchmarks/latest.json` | `npm run bench` |
 

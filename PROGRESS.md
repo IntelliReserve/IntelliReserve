@@ -20,7 +20,7 @@ Living document so work can resume after interruptions. Final summary: [FINAL_RE
 | 4. API unit + integration + concurrency tests | done: 147 passing |
 | 5. Web app (17 screens + not-found) | done |
 | 6. Web RTL tests, Playwright journeys, screenshots | done: 18 RTL, 7 journeys, 20 screens × 2 viewports |
-| 7. Lint, CI, Docker, Render/Vercel configs | done (CI not yet run: repository not pushed; Docker files not built: no Docker locally) |
+| 7. Lint, CI, Docker, Render/Vercel configs | done (CI passing on GitHub; Docker files not built: no Docker locally) |
 | 8. Benchmarks | done: `docs/BENCHMARKS.md`, `docs/benchmarks/latest.json` |
 | 9. Documentation, final report | done |
 
