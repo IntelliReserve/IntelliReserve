@@ -83,7 +83,8 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 3. ~~Deploy~~ **Done:** https://intellireserve.onrender.com (Render free web service + Atlas M0,
    seeded 2026-12-04, `DEMO_READ_ONLY=true`); verified health, headers, cookie flags, sign-in,
    write block and origin check.
-4. Optional: add the repository secret `DEMO_MONGODB_URI` to enable the weekly demo reseed.
+4. ~~Weekly demo reseed~~ **Done:** secret `DEMO_MONGODB_URI` set; manual run on 2026-12-04 passed;
+   runs every Monday 02:00 IST.
 5. Optional: if you use Vercel, set the Render host in `apps/web/vercel.json`.
 6. Review `docs/RESUME_EVIDENCE.md` (repository and demo links are filled in).
 
