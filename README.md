@@ -121,4 +121,4 @@ code, assets or branding were copied. See [REFERENCE_ANALYSIS.md](docs/REFERENCE
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Suhail Khan
+[MIT](LICENSE) © 2026 Mohammed Suhail Ahmed Khan
