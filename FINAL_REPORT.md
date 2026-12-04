@@ -1,7 +1,6 @@
 # IntelliReserve: final report
 
-Built from scratch on 2026-12-04 in `C:\Users\SUHAIL\Desktop\IntelliReserve`; 13 commits on
-`main`, authored locally with the configured git identity, not backdated. Nothing has been
+Built from scratch on 2026-12-04; commits on `main` were authored locally with the configured git identity, not backdated. Nothing has been
 pushed or deployed.
 
 ## Completed features
@@ -76,8 +75,7 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 
 ## Remaining manual steps (for you)
 
-1. **Choose a licence** (for example MIT) and add `LICENSE`. None was added without your
-   decision.
+1. ~~Choose a licence~~ **Done:** MIT (`LICENSE`).
 2. **Approve the GitHub destination**, create the repository, and push `main`. CI then runs
    automatically. Check that the run passes.
 3. **Deploy (free tiers only)** following `docs/DEPLOYMENT.md`: Atlas M0 cluster and demo

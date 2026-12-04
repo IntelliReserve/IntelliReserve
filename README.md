@@ -116,3 +116,7 @@ The problem framing was inspired by the student project
 [Campus-ResourceManager](https://github.com/Campus-ResourceManager) (Frontend and Backend
 repositories), studied for concepts only. IntelliReserve is an independent implementation, and no
 code, assets or branding were copied. See [REFERENCE_ANALYSIS.md](docs/REFERENCE_ANALYSIS.md).
+
+## Licence
+
+[MIT](LICENSE) © 2026 Suhail Khan
