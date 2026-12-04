@@ -1,7 +1,8 @@
 # IntelliReserve: final report
 
 Built from scratch on 2026-12-04; commits on `main` were authored locally with the configured git identity, not backdated. Pushed to
-https://github.com/IntelliReserve/IntelliReserve (public) on 2026-12-04; not deployed yet.
+https://github.com/IntelliReserve/IntelliReserve (public) on 2026-12-04 and deployed as a read-only demo at
+https://intellireserve.onrender.com (Render free + MongoDB Atlas M0).
 
 ## Completed features
 
@@ -55,7 +56,8 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 
 ## Known limitations
 
-- **Not deployed yet.** Configuration is ready (see remaining steps). CI passed on the first
+- **Public demo is read-only and on free tiers**: it sleeps when idle (slow first load), and its
+  dates age until reseeded. CI passed on the first
   push (GitHub Actions run 47275451312: 34 + 147 + 18 Vitest tests, 7/7 Playwright journeys on
   Ubuntu 22.04).
 - **Docker files are untested**: Docker is not installed on this machine. The equivalent Node
@@ -78,13 +80,12 @@ p50 14.7 ms sequential and 66 req/s, 149 req/s at concurrency 16; read endpoints
 
 1. ~~Choose a licence~~ **Done:** MIT (`LICENSE`).
 2. ~~Push to GitHub~~ **Done:** public repository `IntelliReserve/IntelliReserve`; CI passing.
-3. **Deploy (free tiers only)** following `docs/DEPLOYMENT.md`: Atlas M0 cluster and demo
-   database user → seed it from your machine → Render Blueprint from `render.yaml` (set
-   `MONGODB_URI` and `CORS_ORIGINS`) → confirm `/api/health`. Do not enable billing.
+3. ~~Deploy~~ **Done:** https://intellireserve.onrender.com (Render free web service + Atlas M0,
+   seeded 2026-12-04, `DEMO_READ_ONLY=true`); verified health, headers, cookie flags, sign-in,
+   write block and origin check.
 4. Optional: add the repository secret `DEMO_MONGODB_URI` to enable the weekly demo reseed.
 5. Optional: if you use Vercel, set the Render host in `apps/web/vercel.json`.
-6. Review `docs/RESUME_EVIDENCE.md`, add the repository link, and only describe the project as
-   deployed after step 3 is done.
+6. Review `docs/RESUME_EVIDENCE.md` (repository and demo links are filled in).
 
 ## Local processes
 

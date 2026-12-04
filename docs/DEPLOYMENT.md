@@ -1,10 +1,14 @@
 # Deployment
 
-**Status:** IntelliReserve has **not been deployed**. Everything below has been prepared and the
-production build has been run locally (`NODE_ENV=production`, `SERVE_WEB=true`, compiled
+**Status:** deployed on 2026-12-04 as a read-only public demo at
+**https://intellireserve.onrender.com** (Render free web service, Singapore; MongoDB Atlas M0
+cluster, AWS Singapore, database `intellireserve_demo`). Verified after deploy: `/api/health`
+reports the database up, the SPA and hashed assets load, CSP and HSTS headers are present, the
+session cookie is `HttpOnly; Secure; SameSite=Lax`, sign-in works, writes return
+`403 DEMO_READ_ONLY`, and a foreign `Origin` is refused. Before deploying, the
+production build was also run locally (`NODE_ENV=production`, `SERVE_WEB=true`, compiled
 `dist/` server: health check, SPA routing, hashed assets, CSP headers, sign-in and the demo
-write-block were checked with curl on 2026-12-04). Deploying needs accounts that only the owner
-can create. No step below requires a paid plan; do not enable billing.
+write-block were checked with curl on 2026-12-04). No step below requires a paid plan; do not enable billing.
 
 ## Local development
 

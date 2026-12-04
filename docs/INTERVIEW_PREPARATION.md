@@ -25,7 +25,7 @@ that a failure or a concurrent change at any step leaves nothing half-done.
 **4. Is it used by a real university?**
 No. It is a portfolio project with synthetic demo data, built from scratch in December 2026 after
 studying two public student repositories for concepts ([REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md)).
-It has not been deployed yet.
+A read-only public demo runs on Render and Atlas free tiers.
 
 ## Concurrency and data integrity
 

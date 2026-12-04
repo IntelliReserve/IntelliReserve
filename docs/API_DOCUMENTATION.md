@@ -141,5 +141,5 @@ denominator is 0, never 0% or 100% by default.
 - **Evaluation**: chronological split. The last 14 days are held out; both methods are fitted on
   the earlier 70 days only and scored by mean absolute error (MAE) on the held-out days.
   `improvementPct = (baselineMAE − modelMAE) / baselineMAE`.
-- **Labelling**: when the database was seeded, the response has `synthetic: true` and the UI says
+- **Labelling**: when the database was seeded, the response has `syntheticData: true` (and a `note`) and the UI says
   the numbers come from synthetic data.

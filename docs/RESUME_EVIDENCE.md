@@ -4,7 +4,9 @@ Every claim below is backed by something in this repository that an interviewer 
 run. Numbers come from runs on 2026-12-04 on a local machine (see [BENCHMARKS.md](BENCHMARKS.md))
 and from synthetic seed data. Do not present them as production or real-user figures.
 
-**Do not claim** that the project is deployed (unless you deploy it), used by students or a
+It is deployed as a read-only demo at https://intellireserve.onrender.com (free tiers).
+
+**Do not claim** that the project is used by students or a
 university, presented anywhere, or built before December 2026.
 
 ## Resume entry

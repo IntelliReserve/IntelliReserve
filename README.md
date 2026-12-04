@@ -8,8 +8,12 @@ override, and give displaced organisers a ranked, explainable list of alternativ
 
 ![Admin dashboard](docs/screenshots/desktop/02-dashboard-admin.png)
 
-> Portfolio project built in December 2026. All data in the demo is **synthetic**. The app has
-> not been deployed yet; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+**Live demo (read-only):** https://intellireserve.onrender.com · sign in with `admin@intellireserve.dev`,
+`clubs@intellireserve.dev` or `faculty@intellireserve.dev`, password `Demo@12345`. Hosted on free tiers,
+so the first load after a quiet period can take up to a minute.
+
+> Portfolio project built in December 2026. All data in the demo is **synthetic**; the public demo
+> refuses changes. Run it locally to try the full workflow ([docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)).
 
 ## Highlights
 
